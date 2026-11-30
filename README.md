@@ -37,17 +37,15 @@ The entry route ships **without antd**: the header, search, navigation, product 
   ```
   Then run Lighthouse at `http://localhost:3000` in an **incognito window**.
 - `npm run preview` also serves the production build, but it does not compress assets; Lighthouse will over-report transfer sizes.
-- The "stored data in IndexedDB" warning is about the browser profile, not this app: the storefront stores only its cart in `localStorage` and uses no IndexedDB. Use a fresh profile or the Lighthouse CLI (which uses a clean temporary profile).
 
-## Highlights
+## Features
 
 - **Performance-first entry route** — 96 mobile / 100 desktop in the production Lighthouse run; antd is deferred to the routes that need it.
 - **Modern storefront design** — warm neutral surfaces, editorial serif headings, restrained indigo accent, consistent spacing, subtle borders and shadows.
 - **Fully responsive** — dedicated mobile navigation, a mobile filter drawer, and a product grid that adapts from four columns to two.
-- **Live catalogue** — server-side pagination, sorting, category filtering, search with debounced suggestions, and related products.
 - **Complete shopping flow** — product detail galleries, quantity selection, a persistent cart, order summary and a clearly labelled demo checkout.
 - **Robust data layer** — a typed `fetch` client, typed services, TanStack Query caching, loading skeletons, error recovery and empty states.
-- **Accessible by default** — skip link, semantic landmarks, focus-visible styles, labelled icon buttons, keyboard-operable search suggestions, and alt text. axe-core reports 0 WCAG A/AA violations on the home, catalogue, detail, cart, search popup and mobile navigation.
+- **Accessible by default** — skip link, semantic landmarks, focus-visible styles, labelled icon buttons, keyboard-operable search suggestions, and alt text. axe-core reports 0 WCAG A/AA violations on the home, category, detail, cart, search popup and mobile navigation.
 - **Strict TypeScript** — `strict`, `noUncheckedIndexedAccess`, no `any`, and clearly separated types for listings, product detail, carts and API responses.
 
 ## Tech stack
@@ -134,33 +132,23 @@ All calls target `https://dummyjson.com`:
 
 Pagination is always derived from the current page and page size — `limit` and `skip` are never hardcoded. The category list drives the header navigation and the sidebar, so no category is hardcoded into the UI.
 
-## Cart behaviour and DummyJSON limitations
-
-- The cart is seeded **once** from `/carts/1` and then persisted in `localStorage` (`family-supermarket-cart-v1`).
-- Adding a product calls `POST /carts/add`, but DummyJSON only **simulates** the mutation. Quantity changes and removals are therefore handled in the client store, which remains the source of truth. The cart page explains this to the user.
-- Checkout is a demo: it validates the form, shows a confirmation, clears the cart, and explicitly states that no payment or order was processed.
-- A **price-range filter is intentionally omitted**: DummyJSON has no price-range parameter, and filtering client-side would invalidate the server-side `total` and pagination. Price sorting is supported instead.
-- Contact details use the reserved `example.com` domain, and the interface states that this is a demo storefront.
-
 ## Design system
 
-- **Palette:** warm paper `#FAF7F1`, white surfaces, ink `#1E1B16`, indigo `#40379B` (taken from the original Family Supermarket mark), muted terracotta for sale badges.
+- **Palette:** warm paper `#FAF7F1`, white surfaces, ink `#1E1B16`, indigo `#40379B` (taken from the original Everyday Supermarket mark), muted terracotta for sale badges.
 - **Type:** Fraunces for display headings, Inter for UI and body copy.
 - **Shape:** 12–18px radii, pill buttons, hairline borders, one soft shadow tier.
 - **Ant Design:** customised through `ConfigProvider` tokens and component overrides, plus CSS Modules for layout so the result does not read as a default antd template.
-- The original colourful Family Supermarket logo is retained in the footer; the header uses a refined typographic wordmark with a leaf mark.
+- The original colourful Everyday Supermarket logo is retained in the footer; the header uses a refined typographic wordmark with a leaf mark.
 
 ## Deployment
 
 The app is a single-page application. Configure your host to rewrite unknown paths to `index.html`:
 
-- **Netlify:** `/* /index.html 200`
 - **Vercel:** framework preset **Vite** handles the SPA rewrite automatically.
-- **Nginx:** `try_files $uri $uri/ /index.html;`
 
 ## Project notes
 
-- The catalogue, detail and cart routes are lazy-loaded; the landing page is eager so there is no extra round trip for the initial route.
+- The products, detail and cart routes are lazy-loaded; the landing page is eager so there is no extra round trip for the initial route.
 - The original CRA dependencies (`react-scripts`, testing-library scaffold, web-vitals, CRA manifest/icons) were removed. There is currently no test runner; type-checking, linting and the production build are the verification gates.
 - Product data and imagery belong to DummyJSON and are used here for demonstration purposes.
 - Fraunces and Inter are self-hosted variable fonts under the SIL Open Font License; license texts are in `public/fonts/`.
