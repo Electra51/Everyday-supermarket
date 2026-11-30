@@ -1,0 +1,42 @@
+.price {
+  display: inline-flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-variant-numeric: tabular-nums;
+}
+
+.now {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.was {
+  color: var(--color-ink-soft);
+  font-size: 0.78em;
+}
+
+.was s {
+  text-decoration-thickness: 1px;
+}
+
+.sm .now {
+  font-size: 16px;
+}
+
+.md .now {
+  font-size: 20px;
+}
+
+.lg {
+  gap: 12px;
+}
+
+.lg .now {
+  font-size: clamp(28px, 4vw, 34px);
+  line-height: 1.1;
+}
+
+.lg .was {
+  font-size: 16px;
+}

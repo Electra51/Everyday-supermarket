@@ -1,0 +1,95 @@
+.nav {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.heading {
+  padding-inline: 10px;
+  color: var(--color-ink-faint);
+  font-family: var(--font-sans);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.listScrollable {
+  max-height: calc(100vh - var(--header-height) - 110px);
+  overflow-y: auto;
+  padding-right: 2px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-border) transparent;
+}
+
+.link {
+  display: block;
+  padding: 7px 10px;
+  border-radius: var(--radius-sm);
+  color: var(--color-ink-soft);
+  font-size: 13px;
+  line-height: 1.35;
+  transition:
+    background 150ms ease,
+    color 150ms ease;
+}
+
+.link:hover {
+  background: var(--color-surface-muted);
+  color: var(--color-ink);
+}
+
+.active {
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+.skeleton {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 4px 10px;
+}
+
+.skeletonLine {
+  height: 11px;
+  border-radius: 5px;
+  background: linear-gradient(100deg, #f1ebe0 20%, #f8f4ec 40%, #f1ebe0 60%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s ease-in-out infinite;
+}
+
+.skeletonLine:nth-child(2n) {
+  width: 72%;
+}
+
+.skeletonLine:nth-child(3n) {
+  width: 86%;
+}
+
+.error {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 4px 10px;
+  color: var(--color-ink-soft);
+  font-size: 12.5px;
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 200% 0;
+  }
+
+  to {
+    background-position: -200% 0;
+  }
+}

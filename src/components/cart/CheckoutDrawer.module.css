@@ -1,0 +1,52 @@
+.note {
+  margin-bottom: 18px;
+  color: var(--color-ink-faint);
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.success {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 28px 4px;
+  text-align: center;
+}
+
+.successIcon {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--color-success-soft);
+  color: var(--color-success);
+}
+
+.successTitle {
+  font-size: 26px;
+}
+
+.successText {
+  max-width: 38ch;
+  color: var(--color-ink-soft);
+  font-size: 14px;
+}
+
+.email {
+  color: var(--color-ink-faint);
+  font-size: 12.5px;
+}
+
+.successActions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  margin-top: 12px;
+}
+
+.successActions :global(.ant-btn) {
+  width: 100%;
+}

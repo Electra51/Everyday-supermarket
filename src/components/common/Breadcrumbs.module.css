@@ -1,0 +1,21 @@
+.breadcrumb {
+  margin-bottom: 18px;
+  color: var(--color-ink-faint);
+}
+
+.breadcrumb :global(.ant-breadcrumb-link) {
+  color: var(--color-ink-faint);
+}
+
+.breadcrumb :global(a.ant-breadcrumb-link:hover) {
+  color: var(--color-primary);
+}
+
+.breadcrumb :global(.ant-breadcrumb-separator) {
+  color: var(--color-border);
+}
+
+.breadcrumb :global(li:last-child .ant-breadcrumb-link) {
+  color: var(--color-ink);
+  font-weight: 500;
+}

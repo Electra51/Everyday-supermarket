@@ -1,0 +1,33 @@
+.loading {
+  display: grid;
+  place-items: center;
+  gap: 12px;
+  min-height: calc(100vh - var(--header-height) + 32px);
+  padding: 48px 16px;
+}
+
+.spinner {
+  width: 28px;
+  height: 28px;
+  border: 3px solid var(--color-border);
+  border-top-color: var(--color-primary);
+  border-radius: 50%;
+  animation: spin 0.75s linear infinite;
+}
+
+.label {
+  color: var(--color-ink-faint);
+  font-size: 13px;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation-duration: 1.8s;
+  }
+}

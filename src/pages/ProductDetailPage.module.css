@@ -1,0 +1,98 @@
+.page {
+  padding-block: clamp(20px, 3vw, 32px) 0;
+}
+
+.head {
+  margin-bottom: clamp(18px, 3vw, 30px);
+}
+
+.related {
+  padding-top: clamp(48px, 6vw, 76px);
+}
+
+.skeletonLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+  gap: clamp(28px, 5vw, 72px);
+}
+
+.imageSkeleton,
+.skeletonLine {
+  border-radius: 10px;
+  background: linear-gradient(100deg, #f1ebe0 20%, #f8f4ec 40%, #f1ebe0 60%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s ease-in-out infinite;
+}
+
+.imageSkeleton {
+  aspect-ratio: 1 / 1;
+  border-radius: 24px;
+}
+
+.infoSkeleton {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-top: 8px;
+}
+
+.skeletonLine {
+  height: 14px;
+}
+
+.lineShort {
+  width: 26%;
+  height: 10px;
+}
+
+.lineTitle {
+  width: 78%;
+  height: 40px;
+}
+
+.lineMedium {
+  width: 42%;
+}
+
+.linePrice {
+  width: 32%;
+  height: 32px;
+  margin-top: 12px;
+}
+
+.lineBody {
+  width: 100%;
+}
+
+.lineBody + .lineBody {
+  width: 74%;
+}
+
+.lineButton {
+  width: 100%;
+  max-width: 330px;
+  height: 48px;
+  margin-top: 14px;
+  border-radius: 999px;
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 200% 0;
+  }
+
+  to {
+    background-position: -200% 0;
+  }
+}
+
+@media (max-width: 900px) {
+  .skeletonLayout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+
+  .imageSkeleton {
+    aspect-ratio: 4 / 3;
+  }
+}

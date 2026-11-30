@@ -1,0 +1,201 @@
+.page {
+  padding-block: clamp(24px, 3vw, 40px) clamp(48px, 6vw, 80px);
+}
+
+.head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 26px;
+}
+
+.title {
+  margin-top: 4px;
+  font-size: clamp(30px, 4vw, 44px);
+}
+
+.subtitle {
+  margin-top: 8px;
+  color: var(--color-ink-soft);
+  font-size: 14px;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  align-items: start;
+  gap: clamp(24px, 3vw, 40px);
+}
+
+.items {
+  min-width: 0;
+}
+
+.notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 16px;
+  padding: 12px 16px;
+  border: 1px solid var(--color-border-soft);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-ink-soft);
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+.notice strong {
+  color: var(--color-ink);
+  font-weight: 600;
+}
+
+.noticeDot {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  margin-top: 6px;
+  border-radius: 50%;
+  background: var(--color-primary);
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .head {
+    margin-bottom: 20px;
+  }
+}
+
+/* Cart hydration skeleton */
+.skeletonLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  align-items: start;
+  gap: clamp(24px, 3vw, 40px);
+}
+
+.skeletonItems {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.skeletonNotice {
+  height: 46px;
+  border: 1px solid var(--color-border-soft);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+.skeletonItem {
+  display: grid;
+  grid-template-columns: 100px minmax(0, 1fr);
+  align-items: center;
+  gap: 18px;
+  min-height: 120px;
+  padding: 16px;
+  border: 1px solid var(--color-border-soft);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+}
+
+.skeletonThumb,
+.skeletonLine,
+.skeletonLineShort,
+.skeletonLineMedium,
+.skeletonSummary {
+  border-radius: 8px;
+  background: linear-gradient(100deg, #f1ebe0 20%, #f8f4ec 40%, #f1ebe0 60%);
+  background-size: 200% 100%;
+  animation: cart-shimmer 1.4s ease-in-out infinite;
+}
+
+.skeletonThumb {
+  width: 84px;
+  height: 84px;
+  border-radius: 12px;
+}
+
+.skeletonLines {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.skeletonLine {
+  height: 12px;
+}
+
+.skeletonLineShort {
+  width: 34%;
+  height: 9px;
+}
+
+.skeletonLineMedium {
+  width: 56%;
+  height: 12px;
+}
+
+.skeletonSummary {
+  min-height: 330px;
+  padding: 22px;
+  border: 1px solid var(--color-border-soft);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+}
+
+.skeletonSummary > div {
+  margin-bottom: 14px;
+}
+
+@keyframes cart-shimmer {
+  from {
+    background-position: 200% 0;
+  }
+
+  to {
+    background-position: -200% 0;
+  }
+}
+
+@media (max-width: 900px) {
+  .skeletonLayout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .skeletonItem {
+    grid-template-columns: 80px minmax(0, 1fr);
+    min-height: 108px;
+    padding: 12px;
+  }
+
+  .skeletonThumb {
+    width: 68px;
+    height: 68px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeletonThumb,
+  .skeletonLine,
+  .skeletonLineShort,
+  .skeletonLineMedium,
+  .skeletonSummary {
+    animation: none;
+  }
+}

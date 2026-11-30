@@ -1,0 +1,39 @@
+.page {
+  padding-block: clamp(56px, 10vw, 120px);
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  max-width: 640px;
+}
+
+.code {
+  color: var(--color-primary-soft);
+  font-family: var(--font-display);
+  font-size: clamp(88px, 16vw, 160px);
+  font-weight: 600;
+  line-height: 0.8;
+  letter-spacing: -0.06em;
+  -webkit-text-stroke: 1px rgba(64, 55, 155, 0.22);
+}
+
+.title {
+  margin-top: 22px;
+  font-size: clamp(32px, 4.6vw, 50px);
+}
+
+.text {
+  max-width: 48ch;
+  margin-top: 14px;
+  color: var(--color-ink-soft);
+  font-size: 15px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
