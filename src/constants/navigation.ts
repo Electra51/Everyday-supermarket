@@ -13,8 +13,11 @@ export interface NavGroupDefinition {
 export const NAV_GROUP_DEFINITIONS: readonly NavGroupDefinition[] = [
   { key: 'men', label: 'Men', matches: (slug) => slug.startsWith('mens-') },
   { key: 'women', label: 'Women', matches: (slug) => slug.startsWith('womens-') },
-  { key: 'fragrances', label: 'Fragrances', slugs: ['fragrances'] },
-  { key: 'beauty', label: 'Beauty', slugs: ['beauty', 'skin-care'] },
+  {
+    key: 'beauty',
+    label: 'Beauty',
+    slugs: ['beauty', 'skin-care', 'fragrances'],
+  },
   {
     key: 'home',
     label: 'Home & Living',

@@ -1,8 +1,8 @@
-import { create } from 'zustand';
-import { persist } from 'zustand/middleware';
+import { create } from "zustand";
+import { persist } from "zustand/middleware";
 
-import type { CartLine, CartProduct } from '@/types';
-import { getMaxQuantity } from '@/utils/product';
+import type { CartLine } from "@/types";
+import { getMaxQuantity } from "@/utils/product";
 
 export interface AddLineInput {
   id: number;
@@ -17,13 +17,10 @@ export interface AddLineInput {
 
 interface CartState {
   items: CartLine[];
-  /** True once the demo server cart has been applied (or the user has cleared it). */
-  isInitialized: boolean;
   addItem: (line: AddLineInput, quantity?: number) => void;
   setQuantity: (productId: number, quantity: number) => void;
   removeItem: (productId: number) => void;
   clear: () => void;
-  hydrateFromServer: (products: readonly CartProduct[]) => void;
 }
 
 function clampQuantity(quantity: number, stock?: number): number {
@@ -34,7 +31,6 @@ export const useCartStore = create<CartState>()(
   persist(
     (set) => ({
       items: [],
-      isInitialized: false,
 
       addItem: (line, quantity = 1) => {
         set((state) => {
@@ -42,7 +38,6 @@ export const useCartStore = create<CartState>()(
 
           if (existing) {
             return {
-              isInitialized: true,
               items: state.items.map((item) =>
                 item.id === line.id
                   ? {
@@ -58,10 +53,12 @@ export const useCartStore = create<CartState>()(
           }
 
           return {
-            isInitialized: true,
             items: [
               ...state.items,
-              { ...line, quantity: clampQuantity(quantity, line.stock) },
+              {
+                ...line,
+                quantity: clampQuantity(quantity, line.stock),
+              },
             ],
           };
         });
@@ -71,7 +68,10 @@ export const useCartStore = create<CartState>()(
         set((state) => ({
           items: state.items.map((item) =>
             item.id === productId
-              ? { ...item, quantity: clampQuantity(quantity, item.stock) }
+              ? {
+                  ...item,
+                  quantity: clampQuantity(quantity, item.stock),
+                }
               : item,
           ),
         }));
@@ -84,33 +84,14 @@ export const useCartStore = create<CartState>()(
       },
 
       clear: () => {
-        set({ items: [], isInitialized: true });
-      },
-
-      hydrateFromServer: (products) => {
-        set((state) => {
-          if (state.isInitialized) {
-            return state;
-          }
-
-          const items: CartLine[] = products.map((product) => ({
-            id: product.id,
-            title: product.title,
-            price: product.price,
-            quantity: product.quantity,
-            thumbnail: product.thumbnail,
-            discountPercentage: product.discountPercentage,
-          }));
-
-          return { items, isInitialized: true };
-        });
+        set({ items: [] });
       },
     }),
+
     {
-      name: 'family-supermarket-cart-v1',
+      name: "everyday-supermarket-cart-v1",
       partialize: (state) => ({
         items: state.items,
-        isInitialized: state.isInitialized,
       }),
     },
   ),

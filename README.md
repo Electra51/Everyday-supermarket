@@ -1,4 +1,4 @@
-# Family Supermarket — Modern Storefront
+# Everyday Supermarket — Modern Storefront
 
 A production-style e-commerce frontend built with **React, TypeScript, Vite, Ant Design, React Router and TanStack Query**. It began as a small Create React App practice project and has been migrated and redesigned into a polished portfolio application.
 
@@ -6,24 +6,24 @@ Product data is provided by [DummyJSON](https://dummyjson.com). There is no cust
 
 ## Preview
 
-| Home | Catalogue |
-| --- | --- |
+| Home                                           | Catalogue                                                |
+| ---------------------------------------------- | -------------------------------------------------------- |
 | ![Homepage](docs/screenshots/home-desktop.png) | ![Product listing](docs/screenshots/listing-desktop.png) |
 
-| Product detail | Mobile |
-| --- | --- |
+| Product detail                                          | Mobile                                                                           |
+| ------------------------------------------------------- | -------------------------------------------------------------------------------- |
 | ![Product detail](docs/screenshots/product-desktop.png) | <img src="docs/screenshots/home-mobile.png" alt="Mobile homepage" width="300" /> |
 
 ## Performance
 
 Verified with Lighthouse 13 against the **production build**, served with compression (`npx serve -s dist -l 3000`) on mobile emulation with simulated throttling:
 
-| Page | Score | FCP | LCP | TBT | CLS |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| Home (mobile) | **96** | 0.8 s | 0.8 s | 220 ms | 0.02 |
-| Home (desktop) | **100** | 0.2 s | 0.2 s | 0 ms | 0.004 |
-| Catalogue (mobile) | **≈70** | 0.8 s | 4.8 s | 540 ms | 0 |
-| Cart (mobile) | **≈70** | 0.8 s | 4.5 s | 500 ms | 0 |
+| Page               |   Score |   FCP |   LCP |    TBT |   CLS |
+| ------------------ | ------: | ----: | ----: | -----: | ----: |
+| Home (mobile)      |  **96** | 0.8 s | 0.8 s | 220 ms |  0.02 |
+| Home (desktop)     | **100** | 0.2 s | 0.2 s |   0 ms | 0.004 |
+| Catalogue (mobile) | **≈70** | 0.8 s | 4.8 s | 540 ms |     0 |
+| Cart (mobile)      | **≈70** | 0.8 s | 4.5 s | 500 ms |     0 |
 
 The entry route ships **without antd**: the header, search, navigation, product cards, toast and landing page are lightweight custom components. Ant Design and its theme are code-split into a chunk that loads only when a commerce route or the mobile drawer needs them. Fonts are self-hosted (no render-blocking Google Fonts request), the React Router production bundle is used, first-row images are eager/high priority, and lazy routes reserve enough height to avoid footer layout shifts. The catalogue and cart score lower because antd's Select/Pagination/Drawer/Form load on demand together with live API data. Scores vary with machine, network and Lighthouse version.
 
@@ -52,16 +52,16 @@ The entry route ships **without antd**: the header, search, navigation, product 
 
 ## Tech stack
 
-| Concern | Choice |
-| --- | --- |
-| UI | React 19, Ant Design 6 |
-| Build tool | Vite 8 |
-| Language | TypeScript 7 (strict) |
-| Routing | React Router 7 (data router) |
-| Server state | TanStack Query 5 |
-| Client state | Zustand 5 with `persist` |
-| Icons | Lucide React (no separate icon-font dependency) |
-| Linting | oxlint (the current Vite template default) |
+| Concern      | Choice                                          |
+| ------------ | ----------------------------------------------- |
+| UI           | React 19, Ant Design 6                          |
+| Build tool   | Vite 8                                          |
+| Language     | TypeScript 7 (strict)                           |
+| Routing      | React Router 7 (data router)                    |
+| Server state | TanStack Query 5                                |
+| Client state | Zustand 5 with `persist`                        |
+| Icons        | Lucide React (no separate icon-font dependency) |
+| Linting      | oxlint (the current Vite template default)      |
 
 ## Getting started
 
@@ -109,15 +109,15 @@ UI components never call `fetch` directly. Data flows through `services → TanS
 
 ## Routes
 
-| Route | Description |
-| --- | --- |
-| `/` | Homepage: hero, categories, top-rated products |
-| `/products` | Full catalogue with sorting, filters and pagination |
-| `/category/:categorySlug` | Catalogue filtered by a live DummyJSON category |
-| `/search?q=…` | Search results with the same sort/pagination controls |
-| `/product/:productId` | Product detail, gallery and related products |
-| `/cart` | Cart, order summary and demo checkout |
-| `*` | Not-found page |
+| Route                     | Description                                           |
+| ------------------------- | ----------------------------------------------------- |
+| `/`                       | Homepage: hero, categories, top-rated products        |
+| `/products`               | Full catalogue with sorting, filters and pagination   |
+| `/category/:categorySlug` | Catalogue filtered by a live DummyJSON category       |
+| `/search?q=…`             | Search results with the same sort/pagination controls |
+| `/product/:productId`     | Product detail, gallery and related products          |
+| `/cart`                   | Cart, order summary and demo checkout                 |
+| `*`                       | Not-found page                                        |
 
 ## API usage
 

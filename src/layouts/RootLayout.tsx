@@ -1,12 +1,12 @@
-import { Suspense } from 'react';
-import { Outlet, ScrollRestoration } from 'react-router-dom';
+import { Suspense } from "react";
+import { Outlet, ScrollRestoration } from "react-router-dom";
 
-import { CartHydrator } from '@/components/cart/CartHydrator';
-import { PageLoading } from '@/components/common/PageLoading';
-import { Footer } from '@/components/layout/Footer';
-import { Header } from '@/components/layout/Header';
+// import { CartHydrator } from '@/components/cart/CartHydrator';
+import { PageLoading } from "@/components/common/PageLoading";
+import { Footer } from "@/components/layout/Footer";
+import { Header } from "@/components/layout/Header";
 
-import styles from './RootLayout.module.css';
+import styles from "./RootLayout.module.css";
 
 export function RootLayout() {
   return (
@@ -22,7 +22,7 @@ export function RootLayout() {
       </main>
       <Footer />
       <ScrollRestoration />
-      <CartHydrator />
+      {/* <CartHydrator /> */}
     </div>
   );
 }

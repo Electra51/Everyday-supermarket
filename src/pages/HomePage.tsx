@@ -6,50 +6,50 @@ import {
   ShieldCheck,
   Sparkles,
   Truck,
-} from 'lucide-react';
-import { Link } from 'react-router-dom';
+} from "lucide-react";
+import { Link } from "react-router-dom";
 
-import { CategoryIcon } from '@/components/common/CategoryIcon';
-import { EmptyState } from '@/components/common/EmptyState';
-import { ErrorState } from '@/components/common/ErrorState';
-import { SectionHeader } from '@/components/common/SectionHeader';
-import { ProductGrid } from '@/components/product/ProductGrid';
-import { ProductGridSkeleton } from '@/components/product/ProductGridSkeleton';
-import { ProductImage } from '@/components/product/ProductImage';
-import { BRAND_NAME } from '@/constants/app';
-import { useCategories } from '@/hooks/queries/useCategories';
-import { useProducts } from '@/hooks/queries/useProducts';
-import { useDocumentTitle } from '@/hooks/useDocumentTitle';
+import { CategoryIcon } from "@/components/common/CategoryIcon";
+import { EmptyState } from "@/components/common/EmptyState";
+import { ErrorState } from "@/components/common/ErrorState";
+import { SectionHeader } from "@/components/common/SectionHeader";
+import { ProductGrid } from "@/components/product/ProductGrid";
+import { ProductGridSkeleton } from "@/components/product/ProductGridSkeleton";
+import { ProductImage } from "@/components/product/ProductImage";
+import { BRAND_NAME } from "@/constants/app";
+import { useCategories } from "@/hooks/queries/useCategories";
+import { useProducts } from "@/hooks/queries/useProducts";
+import { useDocumentTitle } from "@/hooks/useDocumentTitle";
 import {
   buildCategoryPath,
   formatCategoryLabel,
   pickFeaturedCategories,
-} from '@/utils/category';
-import { cn } from '@/utils/cn';
-import { formatCurrency } from '@/utils/format';
+} from "@/utils/category";
+import { cn } from "@/utils/cn";
+import { formatCurrency } from "@/utils/format";
 
-import styles from './HomePage.module.css';
+import styles from "./HomePage.module.css";
 
 const VALUE_PROPS = [
   {
     icon: Sparkles,
-    title: 'Curated essentials',
-    description: 'A focused catalogue across fashion, beauty, home and tech.',
+    title: "Curated essentials",
+    description: "A focused catalogue across fashion, beauty, home and tech.",
   },
   {
     icon: Truck,
-    title: 'Reliable delivery',
-    description: 'Clear stock information before you add anything to cart.',
+    title: "Reliable delivery",
+    description: "Clear stock information before you add anything to cart.",
   },
   {
     icon: ShieldCheck,
-    title: 'Secure checkout',
-    description: 'A simple, cash-on-delivery demo flow with no surprises.',
+    title: "Secure checkout",
+    description: "A simple, cash-on-delivery demo flow with no surprises.",
   },
   {
     icon: Headphones,
-    title: 'Here to help',
-    description: 'Questions about an order? Our support inbox is open.',
+    title: "Here to help",
+    description: "Questions about an order? Our support inbox is open.",
   },
 ] as const;
 
@@ -57,31 +57,42 @@ const VALUE_PROPS = [
 export function HomePage() {
   useDocumentTitle();
 
-  const featuredQuery = useProducts({ page: 1, pageSize: 8, sort: 'rating-desc' });
+  const featuredQuery = useProducts({
+    page: 1,
+    pageSize: 8,
+    sort: "rating-desc",
+  });
   const categoriesQuery = useCategories();
 
   const featuredProducts = featuredQuery.data?.products ?? [];
   const heroProducts = featuredProducts.slice(0, 3);
-  const showcaseCategories = pickFeaturedCategories(categoriesQuery.data ?? [], 8);
+  const showcaseCategories = pickFeaturedCategories(
+    categoriesQuery.data ?? [],
+    8,
+  );
 
   return (
     <div className={styles.page}>
       <section className={styles.hero} aria-labelledby="hero-title">
-        <div className={cn('container', styles.heroInner)}>
+        <div className={cn("container", styles.heroInner)}>
           <div className={styles.heroCopy}>
             <span className="eyebrow">{BRAND_NAME}</span>
             <h1 id="hero-title" className={styles.heroTitle}>
               Good things, gathered for every day.
             </h1>
             <p className={styles.heroText}>
-              From wardrobe staples to home and tech finds — a curated catalogue
+              From wardrobe staples to home and tech finds — a curated products
               with clear prices and a checkout that stays out of your way.
             </p>
 
             <div className={styles.heroActions}>
               <Link
                 to="/products"
-                className={cn(styles.action, styles.actionPrimary, styles.actionLarge)}
+                className={cn(
+                  styles.action,
+                  styles.actionPrimary,
+                  styles.actionLarge,
+                )}
               >
                 Shop all products
                 <ArrowRight size={16} aria-hidden="true" />
@@ -91,8 +102,8 @@ export function HomePage() {
                 className={cn(styles.action, styles.actionLarge)}
                 onClick={() =>
                   document
-                    .getElementById('categories')
-                    ?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+                    .getElementById("categories")
+                    ?.scrollIntoView({ behavior: "smooth", block: "start" })
                 }
               >
                 Browse categories
@@ -104,7 +115,7 @@ export function HomePage() {
                 {featuredQuery.data.total} products
                 {categoriesQuery.data
                   ? ` · ${categoriesQuery.data.length} categories`
-                  : ''}
+                  : ""}
               </p>
             )}
           </div>
@@ -140,7 +151,7 @@ export function HomePage() {
                     alt={product.title}
                     className={styles.tileImage}
                     eager
-                    fetchPriority={index === 0 ? 'high' : 'auto'}
+                    fetchPriority={index === 0 ? "high" : "auto"}
                   />
                   <span className={styles.tileCaption}>
                     <span className={styles.tileLabel}>
@@ -159,7 +170,7 @@ export function HomePage() {
       </section>
 
       <section className={styles.valueStrip} aria-label="Why shop with us">
-        <div className={cn('container', styles.valueInner)}>
+        <div className={cn("container", styles.valueInner)}>
           {VALUE_PROPS.map(({ icon: Icon, title, description }) => (
             <div className={styles.valueItem} key={title}>
               <span className={styles.valueIcon}>
@@ -181,7 +192,10 @@ export function HomePage() {
             title="Shop by category"
             description="Every department, one calm storefront. Start with the shelves you know."
             action={
-              <Link to="/products" className={cn(styles.action, styles.actionSmall)}>
+              <Link
+                to="/products"
+                className={cn(styles.action, styles.actionSmall)}
+              >
                 All categories
                 <ArrowRight size={15} aria-hidden="true" />
               </Link>
@@ -198,7 +212,7 @@ export function HomePage() {
                 disabled={categoriesQuery.isFetching}
                 aria-busy={categoriesQuery.isFetching}
               >
-                {categoriesQuery.isFetching ? 'Trying…' : 'Try again'}
+                {categoriesQuery.isFetching ? "Trying…" : "Try again"}
               </button>
             </div>
           ) : (
@@ -207,7 +221,10 @@ export function HomePage() {
                 ? Array.from({ length: 8 }, (_, index) => (
                     <div
                       key={index}
-                      className={cn(styles.categoryCard, styles.categorySkeleton)}
+                      className={cn(
+                        styles.categoryCard,
+                        styles.categorySkeleton,
+                      )}
                       aria-hidden="true"
                     />
                   ))
@@ -291,12 +308,12 @@ export function HomePage() {
                 Everything you need, in one place.
               </h2>
               <p className={styles.ctaText}>
-                Search the full catalogue, filter by department, and build a cart
-                that stays with you.
+                Search the full catalogue, filter by department, and build a
+                cart that stays with you.
               </p>
             </div>
             <Link to="/products" className={styles.ctaButton}>
-              Browse the catalogue
+              Browse the products
               <ArrowRight size={16} aria-hidden="true" />
             </Link>
             <Leaf className={styles.ctaLeaf} size={220} aria-hidden="true" />

@@ -1,8 +1,6 @@
+import { cn } from "@/utils/cn";
 import { Leaf } from "lucide-react";
 import { Link } from "react-router-dom";
-
-import { cn } from "@/utils/cn";
-
 import styles from "./Brand.module.css";
 
 interface BrandProps {
@@ -19,7 +17,7 @@ export function Brand({ className, onClick }: BrandProps) {
       </span>
       <span className={styles.text}>
         <span className={styles.name}>Everyday</span>
-        <span className={styles.sub}>Supermarket</span>
+        <span className={styles.sub}> Supermarket</span>
       </span>
     </Link>
   );

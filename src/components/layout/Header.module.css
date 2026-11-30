@@ -33,7 +33,9 @@
 }
 
 .bar {
-  display: flex;
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
   gap: 22px;
   min-height: var(--header-height);
@@ -41,6 +43,7 @@
 
 .brand {
   flex: none;
+  justify-self: start;
 }
 
 .menuButton {
@@ -63,16 +66,18 @@
 .desktopNav {
   display: flex;
   align-items: center;
+  justify-self: center;
   gap: 2px;
 }
 
 .navLink {
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: 4px;
   padding: 8px 9px;
   border: none;
-  border-radius: var(--radius-sm);
+  /* border-radius: var(--radius-sm); */
   background: transparent;
   color: var(--color-ink-soft);
   font-family: var(--font-sans);
@@ -82,29 +87,45 @@
   line-height: 1.2;
   white-space: nowrap;
   cursor: pointer;
-  transition:
-    background 160ms ease,
-    color 160ms ease;
+  transition: color 160ms ease;
+}
+
+.navLink::after {
+  position: absolute;
+  right: 9px;
+  bottom: 2px;
+  left: 9px;
+  height: 2px;
+  border-radius: var(--radius-pill);
+  background: currentColor;
+  content: '';
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 220ms cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .navLink:hover {
-  background: var(--color-surface-muted);
   color: var(--color-ink);
 }
 
+.navLink:hover::after,
+.navLink:focus-visible::after,
+.navLinkActive::after {
+  transform: scaleX(1);
+}
+
 .navLinkActive {
-  background: var(--color-primary-soft);
   color: var(--color-primary);
 }
 
-.searchSlot {
-  width: min(310px, 28vw);
-  margin-left: auto;
+.navLinkActive:hover {
+  color: var(--color-primary);
 }
 
 .actions {
   display: flex;
   align-items: center;
+  justify-self: end;
   gap: 6px;
 }
 
@@ -152,7 +173,7 @@
   }
 
   .bar {
-    flex-wrap: wrap;
+    display: flex;
     gap: 10px;
     padding-block: 10px 14px;
   }
@@ -162,19 +183,7 @@
   }
 
   .actions {
-    order: 1;
     margin-left: auto;
-  }
-
-  .searchSlot {
-    order: 2;
-    flex: 1 0 100%;
-    width: 100%;
-    margin-left: 0;
-  }
-
-  .searchSlot > * {
-    width: 100%;
   }
 }
 
@@ -223,5 +232,9 @@
 @media (prefers-reduced-motion: reduce) {
   .navSpinner {
     animation-duration: 1.8s;
+  }
+
+  .navLink::after {
+    transition: none;
   }
 }

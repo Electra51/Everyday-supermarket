@@ -1,35 +1,48 @@
-import { Menu, ShoppingBag } from 'lucide-react';
-import { lazy, Suspense, useState } from 'react';
-import { Link, NavLink, useLocation } from 'react-router-dom';
+import { Menu, ShoppingBag } from "lucide-react";
+import { lazy, Suspense, useState } from "react";
+import { Link, NavLink, useLocation } from "react-router-dom";
 
-import { BRAND_TAGLINE, SUPPORT_EMAIL } from '@/constants/app';
-import { useCartSummary } from '@/hooks/useCartSummary';
-import { useNavigationGroups } from '@/hooks/useNavigationGroups';
-import type { NavigationGroup } from '@/utils/category';
-import { buildCategoryPath } from '@/utils/category';
-import { cn } from '@/utils/cn';
+import { BRAND_TAGLINE, SUPPORT_EMAIL } from "@/constants/app";
+import { useCartSummary } from "@/hooks/useCartSummary";
+import { useNavigationGroups } from "@/hooks/useNavigationGroups";
+import type { NavigationGroup } from "@/utils/category";
+import { buildCategoryPath } from "@/utils/category";
+import { cn } from "@/utils/cn";
 
-import { Brand } from './Brand';
-import styles from './Header.module.css';
-import { NavDropdown } from './NavDropdown';
-import { SearchBar } from './SearchBar';
+import { Brand } from "./Brand";
+import styles from "./Header.module.css";
+import { MegaMenu } from "./MegaMenu";
+import { SearchBar } from "./SearchBar";
 
-const loadMobileNav = () => import('./MobileNav');
+const loadMobileNav = () => import("./MobileNav");
 const MobileNav = lazy(() =>
   loadMobileNav().then((module) => ({ default: module.MobileNav })),
 );
 
-const PRIMARY_GROUP_KEYS = new Set(['men', 'women', 'fragrances', 'beauty']);
+const PRIMARY_GROUP_KEYS = new Set(["men", "women", "beauty"]);
+
+const MEGA_MENU_DESCRIPTIONS: Record<string, string> = {
+  men: "Everyday staples, footwear and finishing touches for a considered wardrobe.",
+  women: "Dresses, shoes and accessories selected to make getting ready feel easy.",
+  beauty: "Skincare, fragrance and beauty essentials for a quiet daily ritual.",
+  more: "Home, tech and the extras that round out everyday living.",
+};
 
 function getActiveCategory(pathname: string): string | null {
-  const prefix = '/category/';
+  const prefix = "/category/";
   return pathname.startsWith(prefix)
     ? decodeURIComponent(pathname.slice(prefix.length))
     : null;
 }
 
-function isGroupActive(group: NavigationGroup, activeCategory: string | null): boolean {
-  return activeCategory !== null && group.items.some((item) => item.slug === activeCategory);
+function isGroupActive(
+  group: NavigationGroup,
+  activeCategory: string | null,
+): boolean {
+  return (
+    activeCategory !== null &&
+    group.items.some((item) => item.slug === activeCategory)
+  );
 }
 
 function navLinkClass({ isActive }: { isActive: boolean }): string {
@@ -44,11 +57,16 @@ export function Header() {
   const { pathname } = useLocation();
   const activeCategory = getActiveCategory(pathname);
 
-  const primaryGroups = groups.filter((group) => PRIMARY_GROUP_KEYS.has(group.key));
-  const moreGroups = groups.filter((group) => !PRIMARY_GROUP_KEYS.has(group.key));
+  const primaryGroups = groups.filter((group) =>
+    PRIMARY_GROUP_KEYS.has(group.key),
+  );
+  const moreGroups = groups.filter(
+    (group) => !PRIMARY_GROUP_KEYS.has(group.key),
+  );
   const moreItems = moreGroups.flatMap((group) => group.items);
   const moreActive =
-    activeCategory !== null && moreItems.some((item) => item.slug === activeCategory);
+    activeCategory !== null &&
+    moreItems.some((item) => item.slug === activeCategory);
 
   const openNavigation = () => {
     setIsNavRequested(true);
@@ -58,17 +76,16 @@ export function Header() {
   return (
     <>
       <div className={styles.topbar}>
-        <div className={cn('container', styles.topbarInner)}>
+        <div className={cn("container", styles.topbarInner)}>
           <span>{BRAND_TAGLINE}</span>
           <span className={styles.support}>
-            Need help?{' '}
-            <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>
+            Need help? <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>
           </span>
         </div>
       </div>
 
       <header className={styles.header}>
-        <div className={cn('container', styles.bar)}>
+        <div className={cn("container", styles.bar)}>
           <button
             type="button"
             className={styles.menuButton}
@@ -84,8 +101,8 @@ export function Header() {
           <Brand className={styles.brand} />
 
           <nav className={styles.desktopNav} aria-label="Primary">
-            <NavLink to="/" end className={navLinkClass}>
-              Home
+            <NavLink to="/products" className={navLinkClass}>
+              Shop all
             </NavLink>
 
             {primaryGroups.map((group) => {
@@ -111,9 +128,13 @@ export function Header() {
               }
 
               return (
-                <NavDropdown
+                <MegaMenu
                   key={group.key}
                   label={group.label}
+                  description={
+                    MEGA_MENU_DESCRIPTIONS[group.key] ??
+                    "Explore this part of the collection."
+                  }
                   items={group.items}
                   active={isGroupActive(group, activeCategory)}
                   activeSlug={activeCategory}
@@ -124,8 +145,12 @@ export function Header() {
             })}
 
             {moreItems.length > 0 && (
-              <NavDropdown
+              <MegaMenu
                 label="More"
+                description={
+                  MEGA_MENU_DESCRIPTIONS.more ??
+                  "Explore this part of the collection."
+                }
                 items={moreItems}
                 active={moreActive}
                 activeSlug={activeCategory}
@@ -133,26 +158,21 @@ export function Header() {
                 activeClassName={styles.navLinkActive}
               />
             )}
-
-            <NavLink to="/products" className={navLinkClass}>
-              Shop all
-            </NavLink>
           </nav>
 
-          <div className={styles.searchSlot}>
-            <SearchBar />
-          </div>
-
           <div className={styles.actions}>
+            <SearchBar />
             <Link
               to="/cart"
               className={styles.iconButton}
-              aria-label={itemCount > 0 ? `Cart, ${itemCount} items` : 'Cart, empty'}
+              aria-label={
+                itemCount > 0 ? `Cart, ${itemCount} items` : "Cart, empty"
+              }
             >
               <ShoppingBag size={21} strokeWidth={1.7} aria-hidden="true" />
               {itemCount > 0 && (
                 <span className={styles.cartCount} aria-hidden="true">
-                  {itemCount > 99 ? '99+' : itemCount}
+                  {itemCount > 99 ? "99+" : itemCount}
                 </span>
               )}
             </Link>
